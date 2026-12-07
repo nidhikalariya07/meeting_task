@@ -1,0 +1,8 @@
+[
+ {"name":"Rahul","role":"DevOps Engineer","skills":"Deployment CI/CD servers Docker monitoring"},
+ {"name":"Neha","role":"Marketing Manager","skills":"Email campaigns social media content newsletter"},
+ {"name":"Priya","role":"Product Manager","skills":"Roadmap requirements stakeholder planning presentations"},
+ {"name":"Karan","role":"Data Analyst","skills":"Data cleaning dashboards SQL reports analysis"},
+ {"name":"Lata","role":"QA Engineer","skills":"Testing Automation Quality assurance regression"}
+]
+

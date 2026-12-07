@@ -1,0 +1,7 @@
+[
+ {"name":"nidhi","role":"Frontend Developer","skills":"React JavaScript UI bugs layout"},
+ {"name":"Mohit","role":"Backend Engineer","skills":"Database APIs Performance optimization queries"},
+ {"name":"Arjun","role":"UI/UX Designer","skills":"Figma User flows Mobile design screens"},
+ {"name":"Lata","role":"QA Engineer","skills":"Testing Automation Quality assurance test cases"},
+ {"name":"Priya","role":"Product Manager","skills":"Roadmap requirements release notes planning"}
+]
