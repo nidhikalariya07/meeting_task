@@ -70,6 +70,8 @@ if st.button("Process Meeting"):
                 st.write("Deadline:", task["deadline"])
                 st.write("Priority:", task["priority"])
                 st.write("Reason:", task["reason"])
+                st.write("Dependencies:", task["dependencies"])
+                st.write("Notes:", task["notes"])
 
         else:
             st.error(response.text)
