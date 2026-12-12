@@ -1,10 +1,19 @@
 import difflib
-from datetime import datetime
-
-from dateparser.search import search_dates
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+
+def clean_text(text):
+    words = text.split()
+    cleaned_words = []
+
+    for word in words:
+        if word.lower().endswith("'s"):
+            word = word[:-2]
+
+        cleaned_words.append(word)
+
+    return " ".join(cleaned_words)
 
 def split_sentences(text):
     for mark in ["?", "!"]:
@@ -56,22 +65,6 @@ def pick_assignee(text, team, models):
     return team[0], "default fallback"
 
 
-def extract_deadline(text, meeting_time=None):
-    reference_time = meeting_time or datetime.now()
-
-    matches = search_dates(
-        text,
-        languages=["en"],
-        settings={
-            "RELATIVE_BASE": reference_time,
-            "PREFER_DATES_FROM": "future",
-        },
-    )
-
-    if not matches:
-        return "Unspecified"
-
-    return max(m[1] for m in matches).date().isoformat()
 
 
 def extract_tasks(transcript, team, models, meeting_time=None):
@@ -105,7 +98,8 @@ def extract_tasks(transcript, team, models, meeting_time=None):
     for i, b in enumerate(blocks):
         text = texts[i]
         member, how = pick_assignee(text, team, models)
-        deadline = extract_deadline(text, meeting_time)
+        cleaned_text = clean_text(text)
+        deadline = models["deadline"].predict([cleaned_text])[0]
         priority = models["priority"].predict([text])[0]
 
         depends = []
